@@ -231,6 +231,12 @@ export function Footer() {
             >
               Privacy verklaring
             </a>
+            <a
+              href="/cookies"
+              className="text-xs text-primary-foreground/50 hover:text-primary-foreground/80"
+            >
+              Cookies
+            </a>
           </div>
         </div>
       </div>

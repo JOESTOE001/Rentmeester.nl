@@ -1,7 +1,14 @@
 "use client"
 
 import Image from "next/image"
+import { Montserrat } from "next/font/google"
 import { useState, useEffect } from "react"
+import { ArrowRight, X } from "lucide-react"
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+})
 
 const POPUP_KEY = "landeigenaar-popup-dismissed"
 
@@ -32,44 +39,63 @@ export function LandeigenaarPopup() {
   if (!isVisible) return null
 
   return (
-    <a
-      href={LANDEIGENAAR_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-3 left-1/2 z-50 flex w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 gap-3 rounded-xl border border-border bg-card p-3 shadow-lg transition-shadow hover:shadow-xl sm:bottom-6 sm:left-auto sm:right-6 sm:w-auto sm:translate-x-0 sm:gap-5 sm:p-5 animate-in slide-in-from-bottom-4 fade-in duration-300"
-      aria-label="Ga naar Landeigenaar.nl – al het aanbod agrarische grond"
+    <aside
+      className="fixed bottom-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 overflow-hidden rounded-2xl border border-[#00594C]/15 bg-white shadow-[0_12px_40px_rgba(0,89,76,0.18)] animate-in slide-in-from-bottom-4 fade-in duration-300 sm:bottom-6 sm:left-auto sm:right-6 sm:w-[22rem] sm:translate-x-0"
+      role="complementary"
+      aria-label="Promotie LandEigenaar.nl"
     >
       <button
         type="button"
-        onClick={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          close()
-        }}
-        className="absolute right-2 top-2 z-10 rounded p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        onClick={close}
+        className="absolute right-2.5 top-3.5 z-10 rounded-full p-1.5 text-[#00594C]/50 transition-colors hover:bg-[#00594C]/8 hover:text-[#00594C]"
         aria-label="Sluiten"
       >
-        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        <X className="h-4 w-4" strokeWidth={2.25} />
       </button>
-      <div className="relative flex-shrink-0">
-        <Image
-          src="/images/landeigenaar-logo.svg"
-          alt=""
-          width={80}
-          height={80}
-          className="h-12 w-12 object-contain sm:h-16 sm:w-16"
-        />
-      </div>
-      <div className="pr-7 pt-0.5 sm:pr-8 sm:pt-1">
-        <p className="text-sm leading-6 text-foreground sm:text-base sm:leading-relaxed">
-          Benieuwd naar Al het aanbod agrarische grond? Neem een kijkje op{" "}
-          <span className="text-accent font-semibold underline underline-offset-2">
-            Landeigenaar.nl
+
+      <a
+        href={LANDEIGENAAR_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block outline-none transition hover:bg-[#f4f8f6]/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EFB036]"
+        aria-label="Ga naar LandEigenaar.nl – al het aanbod agrarische grond"
+      >
+        <div className="flex gap-3.5 p-4 pr-10 sm:gap-4 sm:p-5 sm:pr-11">
+          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black bg-white sm:h-16 sm:w-16">
+            <Image
+              src="/images/landeigenaar-icon.png"
+              alt=""
+              width={128}
+              height={128}
+              className="h-full w-full object-contain p-1.5"
+            />
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <p
+              className={`${montserrat.className} text-[13px] font-bold leading-none tracking-tight`}
+              aria-hidden
+            >
+              <span className="text-[#00594C]">Land</span>
+              <span className="text-[#EFB036]">Eigenaar</span>
+              <span className="text-[#00594C]">.nl</span>
+            </p>
+            <p className="mt-1 font-serif text-base leading-snug font-semibold text-[#0f2a24] sm:text-[1.05rem]">
+              Al het aanbod agrarische grond
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-[#0f2a24]/70">
+              Alle percelen, één platform🌱
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-[#00594C]/10 bg-[#f4f8f6] px-4 py-3 sm:px-5">
+          <span className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#00594C] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-[#004a42]">
+            Bekijk het aanbod
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </span>
-        </p>
-      </div>
-    </a>
+        </div>
+      </a>
+    </aside>
   )
 }

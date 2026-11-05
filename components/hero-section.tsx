@@ -85,6 +85,14 @@ export function HeroSection() {
             >
               Neem contact op
             </a>
+            <a
+              href="https://landeigenaar.nl/?utm_source=bakker-rentmeesters&utm_medium=hero&utm_campaign=aanbod"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border-2 border-[#EFB036] bg-[#EFB036] px-6 py-3.5 text-sm font-semibold text-[#0a1f1a] shadow-lg transition-all hover:bg-[#e0a22e] hover:shadow-xl sm:w-auto sm:px-8"
+            >
+              Aanbod
+            </a>
           </div>
 
           {/* Stats */}
