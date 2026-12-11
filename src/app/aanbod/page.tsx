@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: "Aanbod | Bakker Rentmeesters",
   description:
-    "Actueel aanbod van LandEigenaar: percelen agrarische grond, bos en natuur in heel Nederland.",
+    "Actueel aanbod van Bakker Rentmeesters: percelen agrarische grond, bos en natuur in heel Nederland.",
 }
 
 const statusLabels: Record<AanbodStatus, string> = {
@@ -29,7 +29,7 @@ function AanbodCard({ item }: { item: LandeigenaarPerceel }) {
       imageSrc={item.image ?? PLACEHOLDER_IMAGE}
       imageAlt={item.title}
       title={item.title}
-      points={item.points}
+      facts={item.facts}
       linkHref={item.externalUrl}
       linkLabel="Bekijk op LandEigenaar.nl"
       statusLabel={statusLabel}
@@ -53,8 +53,8 @@ export default async function AanbodPage() {
               Aanbod
             </h1>
             <p className="mt-2 text-muted-foreground">
-              Actueel aanbod van LandEigenaar: percelen agrarische grond, bos
-              en natuur. Klik op een perceel voor alle details op
+              Actueel aanbod van Bakker Rentmeesters: percelen agrarische
+              grond, bos en natuur. Klik op een perceel voor alle details op
               LandEigenaar.nl.
             </p>
           </div>

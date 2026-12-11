@@ -1,16 +1,23 @@
 import { get } from "node:https"
 
-const API_URL = "https://landeigenaar.nl/api/properties/?provider=LandEigenaar"
+/** Alleen het eigen aanbod: de API filtert op de exacte aanbiedernaam. */
+const PROVIDER = "Bakker Rentmeesters & Makelaars B.V."
+const API_URL = `https://landeigenaar.nl/api/properties/?${new URLSearchParams({ provider: PROVIDER })}`
 
 export type AanbodStatus = "te-koop" | "verkocht" | "verkocht-onder-voorbehoud"
+
+export interface AanbodFact {
+  label: string
+  value: string
+}
 
 export interface LandeigenaarPerceel {
   id: number
   title: string
   location: string
   province: string
-  /** Korte feiten voor op de kaart, als opsomming. */
-  points: string[]
+  /** Kenmerken voor op de kaart, als raster met label en waarde. */
+  facts: AanbodFact[]
   status: AanbodStatus
   image: string | null
   /** Detailpagina op landeigenaar.nl (openen in nieuw tabblad) */
@@ -30,8 +37,10 @@ interface ApiProperty {
   image_urls: string[] | null
   province: string | null
   is_active: boolean
-  manual_description: string | null
   bestemming_naam: string | null
+  plaats: string | null
+  kadaster_title: string | null
+  kadaster_percelen: { kadaster_title: string | null }[] | null
   updated_at: string | null
   is_hidden?: boolean
 }
@@ -87,91 +96,35 @@ function formatPrice(price: number | null, priceDesc: string | null): string | n
   if (price && price > 0) {
     return `€ ${price.toLocaleString("nl-NL")}`
   }
-  return priceDesc || null
+  const desc = priceDesc?.trim()
+  return desc ? desc.charAt(0).toUpperCase() + desc.slice(1) : null
 }
 
-function decodeHtml(text: string): string {
-  return text
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#0?39;|&apos;/gi, "'")
-    .replace(/&euro;/gi, "€")
-    .replace(/&sup2;/gi, "²")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
-    .replace(/&amp;/gi, "&")
+const MAX_KADASTER = 2
+
+/** Kadastrale aanduiding(en), bijv. "Ermelo C 1055"; bij veel percelen ingekort. */
+function formatKadaster(item: ApiProperty): string | null {
+  const titles = (item.kadaster_percelen ?? [])
+    .map((perceel) => perceel.kadaster_title?.trim())
+    .filter((title): title is string => Boolean(title))
+  const unique = [...new Set(titles)]
+  if (unique.length === 0) return item.kadaster_title?.trim() || null
+  if (unique.length <= MAX_KADASTER) return unique.join(", ")
+  return `${unique.slice(0, MAX_KADASTER).join(", ")} + ${unique.length - MAX_KADASTER} meer`
 }
 
-function plainText(html: string): string {
-  return decodeHtml(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()
-}
-
-/** Kenmerken uit de beschrijving: <li>-items, anders regels die met een streepje beginnen. */
-function extractFeatureBullets(html: string | null): string[] {
-  if (!html) return []
-
-  const listItems = [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
-    .map((match) => plainText(match[1]))
-    .filter(Boolean)
-  if (listItems.length > 0) return listItems
-
-  const lines = decodeHtml(
-    html
-      .replace(/<br\s*\/?>/gi, "\n")
-      .replace(/<\/p>/gi, "\n")
-      .replace(/<[^>]+>/g, "")
-  )
-    .split("\n")
-    .map((line) => line.trim())
-
-  return lines
-    .filter((line) => /^[-•–]\s+\S/.test(line))
-    .map((line) => line.replace(/^[-•–]\s+/, "").trim())
-    .filter(Boolean)
-}
-
-function mentionsPrice(text: string): boolean {
-  return /vraagprijs|prijs op aanvraag|€|\beur\b/i.test(text)
-}
-
-function mentionsArea(text: string): boolean {
-  return /oppervlakte|\bha\b|m²|m2/i.test(text)
-}
-
-const MAX_POINTS = 8
-
-function uniquePoints(points: string[]): string[] {
-  const seen = new Set<string>()
-  const result: string[] = []
-  for (const point of points) {
-    const key = point.toLowerCase()
-    if (seen.has(key)) continue
-    seen.add(key)
-    result.push(point)
-    if (result.length >= MAX_POINTS) break
-  }
-  return result
-}
-
-function toPoints(item: ApiProperty, provinceName: string): string[] {
-  const area = formatArea(item.area)
-  const price = formatPrice(item.price, item.price_desc)
-  const features = extractFeatureBullets(item.manual_description)
-  const featureText = features.join(" ")
-
-  if (features.length > 0) {
-    const points: string[] = []
-    if (area && !mentionsArea(featureText)) points.push(area)
-    if (price && !mentionsPrice(featureText)) points.push(price)
-    points.push(...features)
-    return uniquePoints(points)
-  }
-
-  const location = [item.location, provinceName].filter(Boolean).join(", ")
-  const bestemming = item.bestemming_naam?.trim() || ""
-  return uniquePoints(
-    [area, price, bestemming, location].filter((point): point is string => Boolean(point))
-  )
+function toFacts(item: ApiProperty, provinceName: string): AanbodFact[] {
+  const facts: [string, string | null | undefined][] = [
+    ["Provincie", provinceName],
+    ["Plaats", item.plaats?.trim() || item.location?.trim()],
+    ["Oppervlakte", formatArea(item.area)],
+    ["Prijs", formatPrice(item.price, item.price_desc)],
+    ["Bestemming", item.bestemming_naam?.trim()],
+    ["Kadaster", formatKadaster(item)],
+  ]
+  return facts
+    .filter((fact): fact is [string, string] => Boolean(fact[1]))
+    .map(([label, value]) => ({ label, value }))
 }
 
 function mapProperty(item: ApiProperty): LandeigenaarPerceel {
@@ -182,7 +135,7 @@ function mapProperty(item: ApiProperty): LandeigenaarPerceel {
     title: item.title,
     location: item.location ?? "",
     province: provinceName,
-    points: toPoints(item, provinceName),
+    facts: toFacts(item, provinceName),
     status: STATUS_MAP[item.status] ?? "te-koop",
     image: item.image_urls?.[0] ?? item.image_url ?? null,
     externalUrl: `https://landeigenaar.nl/perceel/${item.id}`,
@@ -220,7 +173,7 @@ function fetchJson(url: string): Promise<ApiResponse> {
 }
 
 /**
- * Haalt het volledige LandEigenaar-aanbod op (alle pagina's).
+ * Haalt het aanbod van Bakker Rentmeesters op via LandEigenaar (alle pagina's).
  * Draait tijdens de build (statische export); bij een API-fout faalt de
  * build zodat de laatst gedeployde versie online blijft.
  */

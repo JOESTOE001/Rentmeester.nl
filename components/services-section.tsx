@@ -42,20 +42,25 @@ export function ServicesSection() {
         </div>
 
         <div className="mt-12 grid items-start gap-12 lg:mt-16 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] lg:gap-16">
-          {/* Afbeelding naast diensten; op mobiel direct onder intro */}
-          <div
-            className={`relative lg:sticky lg:top-28 transition-all duration-1000 ${
-              isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-            }`}
-          >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border shadow-lg lg:aspect-[3/4]">
-              <Image
-                src={dienstenBeeld}
-                alt="Landelijk vastgoed en landschap"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 38vw"
-              />
+          {/* Afbeelding naast diensten; op mobiel direct onder intro.
+              Vanaf lg blijft hij tijdens het scrollen verticaal gecentreerd in het
+              zichtbare deel onder de vaste navigatiebalk (5rem). De hoogte volgt de
+              kolombreedte (3:4) maar past altijd op het scherm. */}
+          <div className="lg:self-stretch lg:[container-type:inline-size]">
+            <div
+              className={`relative transition-all duration-1000 lg:sticky lg:top-[calc(5rem_+_(100svh_-_5rem_-_var(--diensten-beeld-h))_/_2)] lg:[--diensten-beeld-h:min(133.333cqw,calc(100svh_-_8rem))] ${
+                isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+              }`}
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border shadow-lg lg:aspect-auto lg:h-[var(--diensten-beeld-h)]">
+                <Image
+                  src={dienstenBeeld}
+                  alt="Landelijk vastgoed en landschap"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 38vw"
+                />
+              </div>
             </div>
           </div>
 

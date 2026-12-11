@@ -9,8 +9,8 @@ export interface ContentBlockImageLeftProps {
   title: string
   /** Korte beschrijving */
   excerpt?: string
-  /** Feiten als opsomming, in plaats van lopende tekst. */
-  points?: string[]
+  /** Kenmerken als raster met label en waarde, in plaats van lopende tekst. */
+  facts?: { label: string; value: string }[]
   /** Link naar detailpagina (bijv. /aanbod/[slug]) */
   linkHref: string
   linkLabel?: string
@@ -31,7 +31,7 @@ export function ContentBlockImageLeft({
   imageAlt,
   title,
   excerpt,
-  points,
+  facts,
   linkHref,
   linkLabel = "Lees meer...",
   statusLabel,
@@ -79,12 +79,24 @@ export function ContentBlockImageLeft({
         <h2 className="font-sans text-lg font-bold uppercase tracking-wide text-accent lg:text-xl">
           {title}
         </h2>
-        {points && points.length > 0 ? (
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-base leading-relaxed text-foreground marker:text-accent">
-            {points.map((point) => (
-              <li key={point}>{point}</li>
+        {facts && facts.length > 0 ? (
+          <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
+            {facts.map((fact, index) => (
+              <div
+                key={fact.label}
+                className={`min-w-0 bg-card px-3.5 py-2.5 ${
+                  index === facts.length - 1 && facts.length % 2 === 1 ? "col-span-2" : ""
+                }`}
+              >
+                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-muted-foreground">
+                  {fact.label}
+                </dt>
+                <dd className="mt-0.5 hyphens-auto break-words text-sm leading-snug text-foreground">
+                  {fact.value}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         ) : (
           excerpt && (
             <p className="mt-3 text-base leading-relaxed text-foreground">

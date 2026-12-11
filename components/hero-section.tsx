@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
-import { ArrowDown } from "lucide-react"
+import { ArrowDown, ArrowUpRight } from "lucide-react"
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false)
@@ -75,13 +75,13 @@ export function HeroSection() {
           >
             <a
               href="#diensten"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground transition-all hover:bg-accent/90 hover:shadow-lg sm:w-auto sm:px-8"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 sm:w-auto sm:px-8"
             >
               Onze diensten
             </a>
             <a
               href="#contact"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-card/30 bg-card/10 px-6 py-3.5 text-sm font-semibold text-card backdrop-blur-sm transition-all hover:bg-card/20 sm:w-auto sm:px-8"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-card/40 px-6 py-3.5 text-sm font-semibold text-card transition-colors hover:border-card/70 hover:bg-card/10 sm:w-auto sm:px-8"
             >
               Neem contact op
             </a>
@@ -89,9 +89,10 @@ export function HeroSection() {
               href="https://landeigenaar.nl/?utm_source=bakker-rentmeesters&utm_medium=hero&utm_campaign=aanbod"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border-2 border-[#EFB036] bg-[#EFB036] px-6 py-3.5 text-sm font-semibold text-[#0a1f1a] shadow-lg transition-all hover:bg-[#e0a22e] hover:shadow-xl sm:w-auto sm:px-8"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-card/40 px-6 py-3.5 text-sm font-semibold text-card transition-colors hover:border-card/70 hover:bg-card/10 sm:w-auto sm:px-8"
             >
               Aanbod
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
             </a>
           </div>
 

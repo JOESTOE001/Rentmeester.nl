@@ -1,14 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { Montserrat } from "next/font/google"
 import { useState, useEffect } from "react"
 import { ArrowRight, X } from "lucide-react"
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-})
 
 const POPUP_KEY = "landeigenaar-popup-dismissed"
 
@@ -40,7 +34,7 @@ export function LandeigenaarPopup() {
 
   return (
     <aside
-      className="fixed bottom-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 overflow-hidden rounded-2xl border border-[#00594C]/15 bg-white shadow-[0_12px_40px_rgba(0,89,76,0.18)] animate-in slide-in-from-bottom-4 fade-in duration-300 sm:bottom-6 sm:left-auto sm:right-6 sm:w-[22rem] sm:translate-x-0"
+      className="font-sans fixed bottom-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 overflow-hidden rounded-2xl border border-[#00594C]/15 bg-white shadow-[0_12px_40px_rgba(0,89,76,0.18)] animate-in slide-in-from-bottom-4 fade-in duration-300 sm:bottom-6 sm:left-auto sm:right-6 sm:w-[22rem] sm:translate-x-0"
       role="complementary"
       aria-label="Promotie LandEigenaar.nl"
     >
@@ -73,14 +67,14 @@ export function LandeigenaarPopup() {
 
           <div className="min-w-0 flex-1">
             <p
-              className={`${montserrat.className} text-[13px] font-bold leading-none tracking-tight`}
+              className="text-[13px] font-bold leading-none tracking-tight"
               aria-hidden
             >
               <span className="text-[#00594C]">Land</span>
               <span className="text-[#EFB036]">Eigenaar</span>
               <span className="text-[#00594C]">.nl</span>
             </p>
-            <p className="mt-1 font-serif text-base leading-snug font-semibold text-[#0f2a24] sm:text-[1.05rem]">
+            <p className="mt-1 text-base leading-snug font-semibold text-[#0f2a24] sm:text-[1.05rem]">
               Al het aanbod agrarische grond
             </p>
             <p className="mt-1 text-sm leading-relaxed text-[#0f2a24]/70">
@@ -90,7 +84,7 @@ export function LandeigenaarPopup() {
         </div>
 
         <div className="border-t border-[#00594C]/10 bg-[#f4f8f6] px-4 py-3 sm:px-5">
-          <span className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#00594C] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-[#004a42]">
+          <span className="flex w-full items-center justify-center gap-2 rounded-full bg-[#00594C] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-[#004a42]">
             Bekijk het aanbod
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </span>

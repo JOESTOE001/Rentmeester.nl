@@ -4,8 +4,8 @@ Het aanbod op `/aanbod` wordt **niet meer handmatig beheerd**. Er zijn geen .md-
 
 ## Hoe het werkt
 
-- Tijdens de **build** haalt `lib/landeigenaar.ts` het volledige aanbod op van:
-  `https://landeigenaar.nl/api/properties/?provider=LandEigenaar`
+- Tijdens de **build** haalt `lib/landeigenaar.ts` het aanbod van Bakker Rentmeesters op van:
+  `https://landeigenaar.nl/api/properties/?provider=Bakker+Rentmeesters+%26+Makelaars+B.V.`
 - Elke kaart op `/aanbod` linkt (in een nieuw tabblad) naar de detailpagina op landeigenaar.nl: `https://landeigenaar.nl/perceel/{id}`
 - Afbeeldingen worden rechtstreeks vanaf landeigenaar.nl geladen.
 - Percelen "te koop" staan bovenaan; verkochte percelen onderaan.

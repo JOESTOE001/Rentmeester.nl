@@ -172,7 +172,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={state.submitting}
-                  className="self-start rounded-lg bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-60"
+                  className="self-start rounded-full bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-60"
                 >
                   {state.submitting ? "Verzenden…" : "Verstuur bericht"}
                 </button>
@@ -196,13 +196,9 @@ export function ContactSection() {
                 icon: Phone,
                 title: "Telefoon",
                 lines: [
-                  <a key="tel1" href="tel:0183402088" className="text-accent hover:underline">
-                    0183-402088
+                  <a key="tel1" href="tel:0853335093" className="text-accent hover:underline">
+                    085 333 5093
                   </a>,
-                  <a key="tel2" href="tel:0620603272" className="text-accent hover:underline">
-                    06-20603272
-                  </a>,
-             
                 ],
               },
               {

@@ -58,11 +58,6 @@ const FOOTER_PARTNER_LOGOS = [
     href: "https://vvor.info/",
   },
   {
-    src: "/logobanner/logo_vastgoedcert.png",
-    alt: "VastgoedCert gecertificeerd",
-    href: "https://www.vastgoedcert.nl/",
-  },
-  {
     src: "/logobanner/logo_dobs.png",
     alt: "Register van deskundigen in onteigening (DOBS)",
     href: "https://registerdobs.nl/",
@@ -176,10 +171,10 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:0183402088"
+                  href="tel:0853335093"
                   className="text-sm text-primary-foreground/60 transition-colors hover:text-primary-foreground"
                 >
-                  0183-402088
+                  085 333 5093
                 </a>
               </li>
             </ul>
